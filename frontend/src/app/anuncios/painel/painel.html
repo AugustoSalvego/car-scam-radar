@@ -1,0 +1,81 @@
+<div class="painel">
+  <aside class="painel__lateral">
+    <app-anuncio-form />
+  </aside>
+
+  <section class="painel__principal">
+    <!-- Interpolação {{ }}: o resumo muda sozinho quando um filtro muda -->
+    <div class="resumo">
+      <div class="resumo__item">
+        <span class="resumo__numero">{{ resumo().total }}</span>
+        <span class="resumo__rotulo">no radar</span>
+      </div>
+      <div class="resumo__item nivel-BAIXO">
+        <span class="resumo__numero">{{ resumo().seguros }}</span>
+        <span class="resumo__rotulo">pode ir atrás</span>
+      </div>
+      <div class="resumo__item nivel-MEDIO">
+        <span class="resumo__numero">{{ resumo().cuidado }}</span>
+        <span class="resumo__rotulo">com cuidado</span>
+      </div>
+      <div class="resumo__item nivel-ALTO">
+        <span class="resumo__numero">{{ resumo().pular }}</span>
+        <span class="resumo__rotulo">pula</span>
+      </div>
+      <div class="resumo__item resumo__item--largo">
+        <span class="resumo__numero">
+          {{ resumo().mediana !== null ? (resumo().mediana | currency: 'BRL' : 'symbol' : '1.0-0') : '—' }}
+        </span>
+        <span class="resumo__rotulo">preço mediano</span>
+      </div>
+    </div>
+
+    <div class="filtros">
+      <!-- Two-way binding [( )] direto num signal -->
+      <label class="filtro">
+        <span>Modelo</span>
+        <select [(ngModel)]="filtroModelo">
+          <option value="TODOS">Todos</option>
+          <option value="OPALA">Opala</option>
+          <option value="CHEVETTE">Chevette</option>
+        </select>
+      </label>
+
+      <!-- Property binding [value] + event binding (input) -->
+      <label class="filtro filtro--slider">
+        <span>Até {{ precoMaximo() | currency: 'BRL' : 'symbol' : '1.0-0' }}</span>
+        <input type="range" min="0" [max]="precoTeto" step="500" [value]="precoMaximo()" (input)="aoMudarPreco($event)" />
+      </label>
+
+      <label class="filtro">
+        <span>Ordenar por</span>
+        <select [(ngModel)]="ordem">
+          <option value="risco">Menor risco</option>
+          <option value="preco">Menor preço</option>
+          <option value="ano">Mais novo</option>
+        </select>
+      </label>
+
+      <label class="filtro filtro--check">
+        <input type="checkbox" [(ngModel)]="esconderAltoRisco" />
+        <span>Esconder risco alto</span>
+      </label>
+    </div>
+
+    @if (service.erro(); as erro) {
+      <p class="aviso aviso--erro">{{ erro }}</p>
+    }
+
+    @if (service.carregando() && service.anuncios().length === 0) {
+      <p class="vazio">Carregando anúncios...</p>
+    } @else {
+      <div class="lista">
+        @for (anuncio of visiveis(); track anuncio.id) {
+          <app-anuncio-card [anuncio]="anuncio" (excluir)="excluir($event)" />
+        } @empty {
+          <p class="vazio">Nenhum anúncio com esses filtros. Cadastre um ao lado ou aumente o preço máximo.</p>
+        }
+      </div>
+    }
+  </section>
+</div>

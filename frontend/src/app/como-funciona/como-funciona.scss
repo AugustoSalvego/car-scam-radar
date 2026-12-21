@@ -1,0 +1,54 @@
+.explicacao {
+  max-width: 860px;
+  padding: 28px 32px;
+  background: var(--papel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  line-height: 1.6;
+
+  h2 {
+    margin-top: 0;
+    font-family: var(--fonte-titulo);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+}
+
+.cor {
+  color: var(--cor-nivel);
+}
+
+table {
+  width: 100%;
+  margin: 18px 0;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+  vertical-align: top;
+}
+
+th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--tinta-suave);
+}
+
+.pontos {
+  font-weight: 800;
+  color: var(--laranja-escuro);
+  white-space: nowrap;
+}
+
+.nota {
+  margin-bottom: 0;
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+}

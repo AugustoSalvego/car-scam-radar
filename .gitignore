@@ -1,0 +1,19 @@
+# Back-end (Java / Maven)
+backend/target/
+backend/data/
+*.mv.db
+*.trace.db
+*.log
+
+# IDEs
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.classpath
+.project
+.settings/
+
+# Sistema
+.DS_Store
+Thumbs.db

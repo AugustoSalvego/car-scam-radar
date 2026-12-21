@@ -1,0 +1,87 @@
+<form class="formulario" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+  <h2 class="formulario__titulo">Novo anúncio</h2>
+
+  <label class="campo">
+    <span>Link do anúncio</span>
+    <input type="url" formControlName="link" placeholder="https://www.facebook.com/marketplace/item/..." />
+    @if (erroDo('link'); as erro) {
+      <small class="campo__erro">{{ erro }}</small>
+    }
+  </label>
+
+  <fieldset class="campo">
+    <legend>Modelo</legend>
+    <div class="segmentado">
+      @for (m of modelos; track m.valor) {
+        <label class="segmentado__opcao">
+          <input type="radio" formControlName="modelo" [value]="m.valor" />
+          <span>{{ m.nome }}</span>
+        </label>
+      }
+    </div>
+  </fieldset>
+
+  <div class="linha">
+    <label class="campo">
+      <span>Ano</span>
+      <input type="number" formControlName="ano" placeholder="1985" />
+      @if (erroDo('ano'); as erro) {
+        <small class="campo__erro">{{ erro }}</small>
+      }
+    </label>
+    <label class="campo">
+      <span>Preço (R$)</span>
+      <input type="number" formControlName="preco" placeholder="25000" step="100" />
+      @if (erroDo('preco'); as erro) {
+        <small class="campo__erro">{{ erro }}</small>
+      }
+    </label>
+  </div>
+
+  <div class="linha">
+    <label class="campo">
+      <span>Cidade</span>
+      <input type="text" formControlName="cidade" placeholder="Londrina" />
+      @if (erroDo('cidade'); as erro) {
+        <small class="campo__erro">{{ erro }}</small>
+      }
+    </label>
+    <label class="campo">
+      <span>Km (opcional)</span>
+      <input type="number" formControlName="quilometragem" placeholder="120000" step="1000" />
+    </label>
+  </div>
+
+  <fieldset class="campo">
+    <legend>Sinais que você notou</legend>
+    @for (alerta of alertas; track alerta.campo) {
+      <label class="check">
+        <input type="checkbox" [formControlName]="alerta.campo" />
+        <span>{{ alerta.texto }}</span>
+      </label>
+    }
+  </fieldset>
+
+  <section class="previa" aria-live="polite">
+    @if (previa(); as analise) {
+      <app-medidor-risco [score]="analise.score" [nivel]="analise.nivel" />
+      @if (analise.motivos.length > 0) {
+        <ul class="previa__motivos">
+          @for (motivo of analise.motivos; track motivo) {
+            <li>{{ motivo }}</li>
+          }
+        </ul>
+      }
+    } @else {
+      <p class="previa__vazia">Preencha o preço para ver o risco calculado na hora.</p>
+    }
+  </section>
+
+  @if (mensagem(); as m) {
+    <p class="aviso" [class.aviso--erro]="m.tipo === 'erro'">{{ m.texto }}</p>
+  }
+
+  <button type="submit" class="botao botao--cheio" [disabled]="salvando()">
+    {{ salvando() ? 'Salvando...' : 'Salvar no radar' }}
+  </button>
+</form>

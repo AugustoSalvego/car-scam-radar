@@ -1,0 +1,90 @@
+.topo {
+  background: var(--tinta);
+  color: var(--papel);
+  border-bottom: 4px solid var(--laranja);
+}
+
+.topo__conteudo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 24px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* As faixas lembram os adesivos do Opala SS */
+.marca__faixas {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(-45deg, var(--laranja) 0 6px, var(--mostarda) 6px 12px, var(--tinta) 12px 16px);
+}
+
+.marca__nome {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.marca__sub {
+  display: block;
+  font-size: 0.82rem;
+  opacity: 0.75;
+}
+
+.menu {
+  display: flex;
+  gap: 6px;
+
+  a {
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: var(--papel);
+    text-decoration: none;
+    font-weight: 700;
+    opacity: 0.8;
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &.ativo {
+      background: var(--laranja);
+      color: var(--tinta);
+      opacity: 1;
+    }
+  }
+}
+
+.conteudo {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+}
+
+.rodape {
+  padding: 18px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--tinta-suave);
+}
+
+@media (max-width: 640px) {
+  .topo__conteudo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

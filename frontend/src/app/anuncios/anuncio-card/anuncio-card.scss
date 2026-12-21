@@ -1,0 +1,73 @@
+.card {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--papel);
+  border: 1px solid var(--borda);
+  border-left: 6px solid var(--cor-nivel);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.card__cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.card__titulo {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.card__local {
+  margin: 2px 0 0;
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+}
+
+.card__preco {
+  text-align: right;
+  font-weight: 800;
+  font-size: 1.15rem;
+  white-space: nowrap;
+
+  small {
+    display: block;
+    font-weight: 500;
+    font-size: 0.75rem;
+    color: var(--tinta-suave);
+
+    &.abaixo {
+      color: var(--vermelho);
+    }
+  }
+}
+
+.card__motivos {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+
+  li::marker {
+    color: var(--cor-nivel);
+  }
+}
+
+.card__limpo {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+
+.card__acoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

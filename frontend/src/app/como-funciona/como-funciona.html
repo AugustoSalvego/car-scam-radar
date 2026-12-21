@@ -1,0 +1,38 @@
+<article class="explicacao">
+  <h2>Como a nota de risco é calculada</h2>
+  <p>
+    Cada sinal de alerta soma pontos. A nota vai de 0 a 100 e define a cor do anúncio:
+    <strong class="nivel-BAIXO cor">0 a 29, pode ir atrás</strong>,
+    <strong class="nivel-MEDIO cor">30 a 59, vá com cuidado</strong> e
+    <strong class="nivel-ALTO cor">60 ou mais, pula pro próximo</strong>.
+  </p>
+  <p>
+    O preço de referência é a <strong>mediana</strong> dos outros anúncios do mesmo modelo que você cadastrou.
+    Enquanto houver menos de 3, o app usa R$ 28.000 para Opala e R$ 17.000 para Chevette
+    (dá para mudar no <code>application.properties</code> do back-end).
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Sinal</th>
+        <th>Pontos</th>
+        <th>Por quê</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (regra of regras; track regra.sinal) {
+        <tr>
+          <td>{{ regra.sinal }}</td>
+          <td class="pontos">+{{ regra.pontos }}</td>
+          <td>{{ regra.porque }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <p class="nota">
+    A nota é um alerta, não uma garantia. Mesmo com nota baixa: veja o carro pessoalmente,
+    confira o documento no Detran e nunca pague sinal antes da visita.
+  </p>
+</article>

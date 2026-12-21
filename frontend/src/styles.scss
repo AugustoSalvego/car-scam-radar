@@ -1,0 +1,179 @@
+/* Paleta inspirada em oficina e em carro antigo: papel creme, tinta escura, laranja das faixas. */
+:root {
+  --fundo: #f3ede2;
+  --papel: #fffcf6;
+  --tinta: #1f1c17;
+  --tinta-suave: #6b6458;
+  --borda: #e3dacb;
+  --borda-forte: #c9bda8;
+  --trilho: #ece4d6;
+  --laranja: #e2852c;
+  --laranja-escuro: #b8621a;
+  --mostarda: #e8b93c;
+  --verde: #2e7d4f;
+  --amarelo: #b7860b;
+  --vermelho: #b8382c;
+  --raio: 14px;
+  --sombra: 0 1px 2px rgb(31 28 23 / 6%), 0 6px 18px rgb(31 28 23 / 6%);
+  --fonte-titulo: 'Archivo Black', 'Arial Black', system-ui, sans-serif;
+  --fonte-texto: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* A cor de cada nível de risco, usada por cards, medidor e resumo */
+.nivel-BAIXO { --cor-nivel: var(--verde); }
+.nivel-MEDIO { --cor-nivel: var(--amarelo); }
+.nivel-ALTO { --cor-nivel: var(--vermelho); }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--fonte-texto);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input[type='text'],
+input[type='url'],
+input[type='number'],
+select {
+  width: 100%;
+  padding: 9px 11px;
+  background: #fff;
+  border: 1px solid var(--borda-forte);
+  border-radius: 9px;
+  transition: border-color 150ms, box-shadow 150ms;
+
+  &:focus {
+    outline: none;
+    border-color: var(--laranja);
+    box-shadow: 0 0 0 3px rgb(226 133 44 / 25%);
+  }
+
+  &.ng-invalid.ng-touched {
+    border-color: var(--vermelho);
+  }
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.campo {
+  display: grid;
+  gap: 6px;
+
+  > span,
+  > legend {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+}
+
+fieldset.campo {
+  gap: 8px;
+}
+
+.campo__erro {
+  color: var(--vermelho);
+  font-size: 0.8rem;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 100ms, background 150ms;
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+.botao--cheio {
+  background: var(--tinta);
+  color: var(--papel);
+
+  &:hover:not(:disabled) {
+    background: #000;
+  }
+}
+
+.botao--contorno {
+  border-color: var(--tinta);
+  color: var(--tinta);
+  padding: 7px 12px;
+  font-size: 0.88rem;
+
+  &:hover {
+    background: var(--tinta);
+    color: var(--papel);
+  }
+}
+
+.botao--texto {
+  background: none;
+  color: var(--tinta-suave);
+  padding: 7px 8px;
+  font-size: 0.85rem;
+
+  &:hover {
+    color: var(--vermelho);
+  }
+}
+
+.aviso {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #e6f2ea;
+  color: var(--verde);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.aviso--erro {
+  background: #f7e3e0;
+  color: var(--vermelho);
+}
+
+code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--trilho);
+  font-size: 0.9em;
+}

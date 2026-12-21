@@ -1,0 +1,40 @@
+<article class="card" [class]="'nivel-' + anuncio().nivel">
+  <header class="card__cabecalho">
+    <div>
+      <h3 class="card__titulo">{{ nomeModelo() }} {{ anuncio().ano }}</h3>
+      <p class="card__local">
+        {{ anuncio().cidade }}
+        @if (anuncio().quilometragem !== null) {
+          · {{ anuncio().quilometragem | number: '1.0-0' }} km
+        }
+      </p>
+    </div>
+    <div class="card__preco">
+      {{ anuncio().preco | currency: 'BRL' : 'symbol' : '1.0-0' }}
+      @if (diferencaReferencia(); as diferenca) {
+        <small [class.abaixo]="diferenca < 0">
+          {{ diferenca > 0 ? '+' : '' }}{{ diferenca }}% da referência
+        </small>
+      }
+    </div>
+  </header>
+
+  <app-medidor-risco [score]="anuncio().score" [nivel]="anuncio().nivel" />
+
+  @if (anuncio().motivos.length > 0) {
+    <ul class="card__motivos">
+      @for (motivo of anuncio().motivos; track motivo) {
+        <li>{{ motivo }}</li>
+      }
+    </ul>
+  } @else {
+    <p class="card__limpo">Nenhum sinal de alerta encontrado.</p>
+  }
+
+  <footer class="card__acoes">
+    <a class="botao botao--contorno" [href]="anuncio().link" target="_blank" rel="noopener noreferrer">
+      Abrir anúncio ↗
+    </a>
+    <button type="button" class="botao botao--texto" (click)="confirmarExclusao()">Excluir</button>
+  </footer>
+</article>

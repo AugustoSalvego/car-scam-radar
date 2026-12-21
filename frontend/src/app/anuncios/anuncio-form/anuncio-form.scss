@@ -1,0 +1,90 @@
+.formulario {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  background: var(--papel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.formulario__titulo {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.segmentado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--borda-forte);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.segmentado__opcao {
+  position: relative;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  span {
+    display: block;
+    padding: 9px 0;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  input:checked + span {
+    background: var(--tinta);
+    color: var(--papel);
+  }
+
+  input:focus-visible + span {
+    outline: 3px solid var(--laranja);
+    outline-offset: -3px;
+  }
+}
+
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.92rem;
+  cursor: pointer;
+
+  input {
+    margin-top: 3px;
+    accent-color: var(--laranja);
+  }
+}
+
+.previa {
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--fundo);
+  border: 1px dashed var(--borda-forte);
+}
+
+.previa__motivos {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+}
+
+.previa__vazia {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--tinta-suave);
+}
